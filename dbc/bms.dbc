@@ -1,0 +1,26 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: BMS TESTER
+
+BO_ 256 BMS_Status: 8 BMS
+ SG_ PackVoltage : 0|16@1+ (0.1,0) [0|500] "V" TESTER
+ SG_ PackCurrent : 16|16@1- (0.1,0) [-500|500] "A" TESTER
+ SG_ SoC : 32|8@1+ (0.5,0) [0|100] "%" TESTER
+ SG_ AliveCounter : 56|4@1+ (1,0) [0|15] "" TESTER
+
+BO_ 257 BMS_Cells: 8 BMS
+ SG_ MaxCellTemp : 0|8@1+ (1,-40) [-40|215] "degC" TESTER
+ SG_ MinCellTemp : 8|8@1+ (1,-40) [-40|215] "degC" TESTER
+ SG_ MaxCellVoltage : 16|16@1+ (0.001,0) [0|5] "V" TESTER
+ SG_ MinCellVoltage : 32|16@1+ (0.001,0) [0|5] "V" TESTER
+
+BO_ 258 BMS_Fault: 8 BMS
+ SG_ OverVoltage : 0|1@1+ (1,0) [0|1] "" TESTER
+ SG_ UnderVoltage : 1|1@1+ (1,0) [0|1] "" TESTER
+ SG_ OverTemp : 2|1@1+ (1,0) [0|1] "" TESTER
+ SG_ Imbalance : 3|1@1+ (1,0) [0|1] "" TESTER
+ SG_ ContactorClosed : 4|1@1+ (1,0) [0|1] "" TESTER

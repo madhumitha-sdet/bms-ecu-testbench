@@ -1,0 +1,5 @@
+python-can
+cantools
+udsoncan
+pytest
+pytest-html
