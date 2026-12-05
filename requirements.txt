@@ -1,5 +1,6 @@
 python-can
+msgpack
 cantools
-udsoncan
+can-isotp
 pytest
 pytest-html
