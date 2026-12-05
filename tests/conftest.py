@@ -108,8 +108,11 @@ def bench():
     stack.start()
     time.sleep(0.5)
     yield Bench(ecu, server, cap, stack)
+    # Stop all threads that read from a bus BEFORE shutting the buses down
     loop.stop_evt.set()
+    loop.join(timeout=2)
     server.stop()
+    server.join(timeout=2)
     stack.stop()
     notifier.stop()
     bus.shutdown()

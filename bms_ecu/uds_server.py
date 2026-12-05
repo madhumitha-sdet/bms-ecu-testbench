@@ -38,6 +38,7 @@ class UdsServer(threading.Thread):
                 if resp:
                     self.stack.send(resp)
         self.stack.stop()
+        self.notifier.stop()
 
     def stop(self):
         self.running = False
